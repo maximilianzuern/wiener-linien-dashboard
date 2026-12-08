@@ -52,9 +52,10 @@ export async function loader({ request, url }: Route.LoaderArgs) {
   }
 
   if (!hasCustomStops) {
-    const monitorData = fetchDefaultDemoData().then(
-      (data): MonitorData => ({ data, unresolvedStopIds: [] }),
-    );
+    const monitorData = fetchDefaultDemoData().then((data): MonitorData => ({
+      data,
+      unresolvedStopIds: [],
+    }));
 
     return { monitorData, hasCustomStops };
   }
