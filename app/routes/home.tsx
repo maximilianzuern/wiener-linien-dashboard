@@ -5,17 +5,12 @@ import { Await } from "react-router";
 import { LoadingSkeleton } from "~/components/LoadingSkeleton";
 import { NoMonitorDataMessage } from "~/components/NoMonitorDataMessage";
 
-import type { ParsedMonitorData } from "../appTypes/output.types";
 import DefaultStopsMessage from "../components/DefaultStopsMessage";
+import ErrorMessage from "../components/ErrorMessage";
 import StopCard from "../components/StopCard";
 import { fetchDefaultDemoData, fetchMonitorData } from "../services/wienerLinien.server";
 import { MAX_CUSTOM_STOP_IDS } from "../utils/constants";
 import type { Route } from "./+types/home";
-
-type MonitorData = {
-  data: ParsedMonitorData;
-  unresolvedStopIds: number[];
-};
 
 function getUnresolvedStopIds(requestedStopIds: string[], returnedStopIds: number[]) {
   const requestedStopIdNumbers = [...new Set(requestedStopIds.map(Number))];
@@ -51,25 +46,19 @@ export async function loader({ request, url }: Route.LoaderArgs) {
     throw new Response("Invalid stopID provided. Please use numbers only.", { status: 400 });
   }
 
-  if (!hasCustomStops) {
-    const monitorData = fetchDefaultDemoData().then((data): MonitorData => ({
-      data,
-      unresolvedStopIds: [],
-    }));
+  const monitors = hasCustomStops
+    ? fetchMonitorData(requestedStopIds, request.signal)
+    : fetchDefaultDemoData();
 
-    return { monitorData, hasCustomStops };
-  }
+  const monitorData = monitors.then((result) => {
+    if ("error" in result) return result;
 
-  const monitorData = fetchMonitorData(requestedStopIds, request.signal)
-    .then((data) => ({
-      data,
-      // Unresolved can indicate an invalid stopId OR a valid stop with currently no realtime data.
-      unresolvedStopIds: getUnresolvedStopIds(requestedStopIds, data.returnedStopIds),
-    }))
-    .catch((err) => {
-      if (err instanceof Response) throw err;
-      throw new Response("Wiener Linien data is temporarily unavailable.", { status: 503 });
-    });
+    return {
+      data: result.data,
+      // An unresolved stop may be invalid or have no real-time data.
+      unresolvedStopIds: getUnresolvedStopIds(requestedStopIds, result.data.returnedStopIds),
+    };
+  });
 
   return { monitorData, hasCustomStops };
 }
@@ -84,7 +73,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <Suspense fallback={<LoadingSkeleton />}>
         <Await resolve={monitorData}>
-          {({ data, unresolvedStopIds }: MonitorData) => {
+          {(result) => {
+            if ("error" in result) return <ErrorMessage message={result.error} />;
+
+            const { data, unresolvedStopIds } = result;
             return (
               <>
                 {unresolvedStopIds.length > 0 && (
