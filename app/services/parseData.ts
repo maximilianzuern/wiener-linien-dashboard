@@ -7,18 +7,18 @@ import type {
 } from "~/appTypes/output.types";
 import type { WienerLinienResponse } from "~/appTypes/wienerLinien.types";
 
-const VIENNA_TIME_WITH_SECONDS_OPTIONS: Intl.DateTimeFormatOptions = {
+const VIENNA_TIME_WITH_SECONDS_FORMATTER = new Intl.DateTimeFormat("de-AT", {
   timeZone: "Europe/Vienna",
   hour: "2-digit",
   minute: "2-digit",
   second: "2-digit",
-};
+});
 
-const VIENNA_TIME_OPTIONS: Intl.DateTimeFormatOptions = {
+const VIENNA_TIME_FORMATTER = new Intl.DateTimeFormat("de-AT", {
   timeZone: "Europe/Vienna",
   hour: "2-digit",
   minute: "2-digit",
-};
+});
 
 function formatViennaTime(value?: string, includeSec = false): string | undefined {
   if (!value) return undefined;
@@ -28,8 +28,8 @@ function formatViennaTime(value?: string, includeSec = false): string | undefine
     return undefined;
   }
 
-  const formatOptions = includeSec ? VIENNA_TIME_WITH_SECONDS_OPTIONS : VIENNA_TIME_OPTIONS;
-  return date.toLocaleTimeString("de-AT", formatOptions);
+  const formatter = includeSec ? VIENNA_TIME_WITH_SECONDS_FORMATTER : VIENNA_TIME_FORMATTER;
+  return formatter.format(date);
 }
 
 type DisruptionMatch = {
