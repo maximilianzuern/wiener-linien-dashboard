@@ -1,11 +1,14 @@
-import Footer from "./Footer";
+import { Banner } from "@cloudflare/kumo";
+import { WarningCircleIcon } from "@phosphor-icons/react";
 
 const ErrorMessage = ({ message }: { message: string }) => (
-  <div className="container mx-auto p-2">
-    <h1 className="mb-2 text-center text-xl font-bold">Vienna Public Transport</h1>
-    <div className="my-10 text-center font-semibold text-red-500">{message}</div>
-    <Footer />
-  </div>
+  <Banner
+    role="alert"
+    variant="error"
+    icon={<WarningCircleIcon weight="fill" />}
+    title="Wiener Linien API error"
+    description={message}
+  />
 );
 
 export default ErrorMessage;
