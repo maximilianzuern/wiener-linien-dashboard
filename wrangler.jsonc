@@ -27,5 +27,5 @@
 		}
 	],
 	"preview_urls": true,
-	"placement": { "hostname": "wienerlinien.at/ogd_realtime/monitor" },
+	"placement": { "hostname": "wienerlinien.at" },
 }
