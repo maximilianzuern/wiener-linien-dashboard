@@ -19,13 +19,11 @@ It renders HTML server-side, groups departure data by stop, highlights disruptio
 
 ## Usage
 
-By default, the app shows demo stops. Pass Wiener Linien stop IDs with `stopID` or `id`:
+By default, the app shows demo stops. To choose your own stops, add an `id` parameter for each Wiener Linien stop ID. You can include up to 10 IDs.
 
 ```txt
-http://<url>/?stopID=123&stopID=456&id=789
+https://wienerlinien.maximilianslab.com/?id=4111&id=4120
 ```
-
-The dashboard accepts up to 10 stop IDs.
 
 The A/C indicator uses the API's `vehicle.cooling` value for each departure, including buses, trams, and metros.
 
