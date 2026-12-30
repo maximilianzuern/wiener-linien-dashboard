@@ -6,21 +6,16 @@ const Footer = () => (
   <footer className="my-10 text-center">
     <div>
       <Text variant="secondary" size="sm" DANGEROUS_className="text-gray-400">
-        Find valid stopIDs{" "}
         <a
           href="https://till.mabe.at/rbl/"
           target="_blank"
           rel="noopener noreferrer"
           className="text-blue-400/80 hover:underline"
-          aria-label="Find valid stopIDs here"
         >
-          here
-        </a>
-        .
-      </Text>
-      <Text variant="secondary" size="sm" DANGEROUS_className="text-gray-400">
-        e.g. <code className="rounded bg-kumo-fill px-1">/?stopID=4111&amp;stopID=4118</code> to
-        specify stopIDs.
+          Find stop IDs
+        </a>{" "}
+        and add them to the URL, e.g.{" "}
+        <code className="rounded bg-kumo-fill px-1">/?id=4111&amp;id=4118</code>.
       </Text>
     </div>
     <div className="mt-2">

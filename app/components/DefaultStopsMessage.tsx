@@ -7,7 +7,7 @@ const DefaultStopsMessage = () => (
     className="mb-4"
     icon={<Info className="h-5 w-5" />}
     variant="alert"
-    title="No StopID Selected? No Problem!"
+    title="No stops selected? No problem!"
     description={
       <Text DANGEROUS_className="space-y-1 text-inherit">
         <p>
@@ -26,7 +26,7 @@ const DefaultStopsMessage = () => (
         <p>Want to choose your own stops?</p>
         <ol className="list-inside list-decimal">
           <li>
-            Find the stopIDs{" "}
+            Find your stop IDs{" "}
             <a
               href="https://till.mabe.at/rbl/"
               target="_blank"
@@ -37,28 +37,28 @@ const DefaultStopsMessage = () => (
             </a>
           </li>
           <li>
-            Add them to the URL:{" "}
+            Add your stop ID to the URL, e.g.{" "}
             <code>
               <Link
-                to="/?stopID=4111"
+                to="/?id=4111"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-kumo-link hover:underline"
-                aria-label="View stopID 4111"
+                aria-label="View departures for stop 4111"
               >
-                /?stopID=4111
+                /?id=4111
               </Link>
             </code>
-            <br /> Or use multiple stopIDs:{" "}
+            <br /> For multiple stops, repeat <code>id</code> as in{" "}
             <code>
               <Link
-                to="/?stopID=4111&stopID=4120"
+                to="/?id=4111&id=4120"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-kumo-link hover:underline"
-                aria-label="View multiple stopIDs 4111 and 4120"
+                aria-label="View departures for stops 4111 and 4120"
               >
-                /?stopID=4111&stopID=4120
+                /?id=4111&amp;id=4120
               </Link>
             </code>
           </li>
