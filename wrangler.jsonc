@@ -8,6 +8,9 @@
 	"compatibility_date": "2026-05-13",
   	"compatibility_flags": ["nodejs_compat"],
 	"main": "./workers/app.ts",
+	"cache": {
+		"enabled": true
+	},
 	"observability": {
 		"logs": {
 			"enabled": true,
