@@ -9,8 +9,8 @@ export const NoMonitorDataMessage = ({ stopIds }: { stopIds: number[] }) => (
     title="Missing monitor data"
     description={
       <Text DANGEROUS_className="text-inherit">
-        No monitor data for stopID(s): <strong>{stopIds.join(", ")}</strong>. They may be invalid,
-        or currently have no realtime departures.
+        No monitor data for <strong>{stopIds.join(", ")}</strong>. They may be invalid, or currently
+        have no realtime departures.
       </Text>
     }
   />
