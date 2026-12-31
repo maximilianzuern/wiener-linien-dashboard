@@ -38,12 +38,12 @@ export async function loader({ request, url }: Route.LoaderArgs) {
   const hasCustomStops = requestedStopIds.length > 0;
 
   if (hasCustomStops && requestedStopIds.length > MAX_CUSTOM_STOP_IDS) {
-    throw new Response("Too many stopIDs provided. Please limit to 10.", { status: 414 });
+    throw new Response("Please provide at most 10 stop IDs.", { status: 414 });
   }
 
   const hasInvalidStopId = requestedStopIds.some((stopId) => Number.isNaN(Number(stopId)));
   if (hasInvalidStopId) {
-    throw new Response("Invalid stopID provided. Please use numbers only.", { status: 400 });
+    throw new Response("Invalid stop ID. Please use numbers only.", { status: 400 });
   }
 
   const monitors = hasCustomStops
