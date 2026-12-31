@@ -34,6 +34,16 @@ export function headers() {
 
 export async function loader({ request, url }: Route.LoaderArgs) {
   const searchParams = url.searchParams;
+
+  const hasInvalidKey = Array.from(searchParams.keys()).some(
+    (key) => key !== "id" && key !== "stopID",
+  );
+  if (hasInvalidKey) {
+    throw new Response("Invalid URL parameter. Please use 'id' or 'stopID' to specify stops.", {
+      status: 400,
+    });
+  }
+
   const requestedStopIds = [...searchParams.getAll("stopID"), ...searchParams.getAll("id")];
   const hasCustomStops = requestedStopIds.length > 0;
 
